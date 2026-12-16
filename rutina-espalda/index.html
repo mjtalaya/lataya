@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mi semana de gym</title>
-<meta name="claude:search" content="Plan semanal de gimnasio de seis días con prioridad en glúteo y pierna, y después espalda y hombro. Cada día tiene sus ejercicios con una figura animada que muestra el movimiento, series y repeticiones para marcar, temporizador de descanso y enlace a un vídeo de técnica. Incluye claves de entrenamiento y las horas con menos gente.">
+<meta name="claude:search" content="Plan semanal de gimnasio de seis días con prioridad en glúteo y pierna, y después espalda y hombro. El sábado es de pecho, bíceps y tríceps. Cada día tiene sus ejercicios con una figura animada que muestra el movimiento, series y repeticiones para marcar, temporizador de descanso y enlace a un vídeo de técnica. Incluye claves de entrenamiento y las horas con menos gente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -115,7 +115,7 @@ footer{background:var(--iron);color:#b2b1ab;font-size:13px;padding-block:24px}
  <div class="wrap hero">
   <div>
    <h1>Mi semana de gym: glúteo y pierna primero</h1>
-   <p class="lead">Seis días. El glúteo se entrena tres veces con estímulos distintos (pesado de cadera, pesado de rodilla y volumen); espalda y hombro, dos. El sábado es suave para llegar fresco al lunes.</p>
+   <p class="lead">Seis días. El glúteo se entrena tres veces con estímulos distintos (pesado de cadera, pesado de rodilla y volumen); espalda y hombro, dos. El sábado, pecho y brazos, sin tocar la pierna para llegar fresco al lunes.</p>
    <div class="stats">
     <div><b>3×</b><span>glúteo y pierna</span></div>
     <div><b>2×</b><span>espalda y hombro</span></div>
@@ -124,7 +124,7 @@ footer{background:var(--iron);color:#b2b1ab;font-size:13px;padding-block:24px}
   </div>
   <div>
    <div class="wk" id="wk"></div>
-   <div class="legend"><span style="--c:var(--red)">Glúteo y pierna</span><span style="--c:#5b5e66">Espalda y hombro</span><span style="--c:#7a5a57">Suave</span><span style="--c:#35373c">Descanso</span></div>
+   <div class="legend"><span style="--c:var(--red)">Glúteo y pierna</span><span style="--c:#5b5e66">Espalda y hombro</span><span style="--c:#7a5a57">Pecho y brazos</span><span style="--c:#35373c">Descanso</span></div>
   </div>
  </div>
 </header>
@@ -233,6 +233,24 @@ const L={
   a:[[114,58],[108,74],[106,102],[106,128],[98,128],[132,124],[138,160],[96,166],[88,190]],b:[[136,16],[132,34],[132,62],[132,88],[130,86],[134,124],[138,160],[126,122],[120,156]]},
  plank:{n:'Plancha',m:'Esterilla',mu:['Core'],t:'Codos bajo los hombros, glúteo y abdomen apretados, cuerpo en línea recta. Respira sin hundir la cadera.',al:'Plancha lateral 3 × 20 s por lado como variante.',q:'plancha abdominal tecnica correcta',hl:['tr'],eq:FL,
   a:[[164,132],[148,144],[148,184],[176,186],[100,164],[70,174],[40,184]],b:[[164,130],[148,142],[148,184],[176,186],[100,156],[70,170],[40,184]]},
+ incl:{n:'Press inclinado con mancuernas',m:'Banco inclinado (30–45°) y mancuernas',mu:['Pecho superior','Tríceps'],t:'Escápulas juntas y hacia abajo, pies firmes. Baja las mancuernas a los lados del pecho con los codos a unos 45° del cuerpo y sube sin chocarlas.',al:'Press inclinado en multipower o en máquina si está ocupado.',q:'press inclinado mancuernas tecnica correcta',hl:['tr'],hold:'db',
+  eq:'<rect class="eq" x="48" y="152" width="64" height="9" rx="3"/><line class="eq" x1="62" y1="152" x2="92" y2="88"/><line class="eq" x1="80" y1="161" x2="80" y2="192"/>'+FL,
+  a:[[104,88],[96,104],[80,124],[98,100],[70,150],[110,150],[116,190]],b:[[104,88],[96,104],[123,81],[150,58],[70,150],[110,150],[116,190]]},
+ cpm:{n:'Press de pecho en máquina',m:'Máquina de press de pecho sentado',mu:['Pecho','Tríceps'],t:'Asas a la altura de la mitad del pecho. Empuja sin despegar la espalda del respaldo y vuelve despacio hasta notar el estiramiento.',al:'Press de banca con mancuernas en banco plano.',q:'press de pecho en maquina tecnica',hl:['tr'],
+  eq:'<rect class="eq" x="64" y="146" width="52" height="10" rx="3"/><line class="eq" x1="80" y1="156" x2="80" y2="192"/><line class="eq" x1="76" y1="146" x2="76" y2="70"/><line class="eq" x1="172" y1="40" x2="172" y2="192"/>'+FL,
+  a:[[98,76],[92,94],[72,104],[100,98],[90,150],[130,150],[132,190]],b:[[98,76],[92,94],[120,96],[148,96],[90,150],[130,150],[132,190]]},
+ cruce:{n:'Cruce de poleas',m:'Poleas altas a los dos lados',mu:['Pecho'],t:'Un paso adelante, tronco algo inclinado y codos ligeramente flexionados y fijos. Junta las manos delante de la cadera como si abrazaras un árbol.',al:'Contractora (pec deck) si las poleas están ocupadas.',q:'cruce de poleas pecho tecnica',hl:['tr'],cable:[18,30],cable2:[182,30],
+  eq:FL+'<line class="eq" x1="14" y1="20" x2="14" y2="192"/><line class="eq" x1="186" y1="20" x2="186" y2="192"/><circle class="eqf" cx="18" cy="30" r="5"/><circle class="eqf" cx="182" cy="30" r="5"/>',
+  a:[[100,42],[100,62],[70,72],[42,64],[100,118],[92,155],[90,190],[108,155],[110,190],[130,72],[158,64]],b:[[100,42],[100,62],[84,88],[98,106],[100,118],[92,155],[90,190],[108,155],[110,190],[116,88],[102,106]]},
+ curlb:{n:'Curl de bíceps con barra Z',m:'Barra Z o mancuernas',mu:['Bíceps'],t:'Codos pegados al cuerpo y quietos. Sube sin balancear el tronco y baja en 2–3 s hasta estirar el brazo.',al:'Con mancuernas, girando la palma hacia arriba al subir.',q:'curl de biceps barra z tecnica',hl:['ua'],hold:'db',eq:FL,
+  a:[[104,44],[100,62],[100,92],[102,120],[98,116],[100,153],[98,190]],b:[[104,44],[100,62],[100,92],[116,68],[98,116],[100,153],[98,190]]},
+ mart:{n:'Curl martillo',m:'Mancuernas',mu:['Bíceps','Antebrazo'],t:'Palmas mirándose durante todo el recorrido. Alterna brazos o súbelos a la vez, sin mover los codos.',al:'En polea baja con cuerda.',q:'curl martillo mancuernas tecnica',hl:['ua'],hold:'db',eq:FL,
+  a:[[104,44],[100,62],[100,92],[102,120],[98,116],[100,153],[98,190]],b:[[104,44],[100,62],[100,92],[116,68],[98,116],[100,153],[98,190]]},
+ pdown:{n:'Extensión de tríceps en polea',m:'Polea alta con cuerda o barra',mu:['Tríceps'],t:'Codos pegados a los costados. Empuja hasta estirar del todo y separa la cuerda abajo; sube solo hasta 90°.',al:'Con barra recta o en V si no hay cuerda.',q:'extension de triceps en polea cuerda tecnica',hl:['ua'],cable:[140,14],
+  eq:FL+'<line class="eq" x1="146" y1="6" x2="146" y2="192"/><circle class="eqf" cx="140" cy="14" r="5"/>',
+  a:[[106,44],[102,62],[104,92],[128,76],[98,116],[100,153],[98,190]],b:[[106,44],[102,62],[104,92],[110,120],[98,116],[100,153],[98,190]]},
+ trnuca:{n:'Extensión de tríceps tras nuca',m:'Mancuerna o polea con cuerda',mu:['Tríceps (cabeza larga)'],t:'Codos apuntando al techo y cerca de la cabeza. Baja la mancuerna detrás de la nuca y estira los brazos arriba.',al:'Sentado en banco con respaldo si te cuesta mantener el tronco recto.',q:'extension triceps tras nuca mancuerna tecnica',hl:['ua'],hold:'db',eq:FL,
+  a:[[108,46],[100,62],[102,32],[80,52],[98,116],[100,153],[98,190]],b:[[108,46],[100,62],[102,32],[102,4],[98,116],[100,153],[98,190]]},
  walk:{n:'Cinta inclinada caminando',m:'Cinta de correr',mu:['Cardio','Glúteo'],t:'Inclinación 8–12 %, velocidad de paseo rápido (5–6 km/h). Sin agarrarte a la barra.',al:'Elíptica o bici si no hay cinta libre.',q:'caminar en cinta inclinada beneficios',hl:['gl'],
   eq:'<line class="eq" x1="20" y1="190" x2="170" y2="176"/><line class="eq" x1="150" y1="178" x2="156" y2="90"/><line class="eq" x1="156" y1="90" x2="136" y2="90"/>'+FL,
   a:[[104,42],[100,60],[90,88],[96,112],[100,112],[118,146],[120,182],[90,150],[72,184]],b:[[104,42],[100,60],[110,88],[116,108],[100,112],[90,150],[72,184],[118,146],[120,182]]}
@@ -243,7 +261,7 @@ const DAYS=[
  {id:'miercoles',d:'Mié',k:'leg',t:'Cuádriceps + glúteo',s:'Pesado y basado en la rodilla. El glúteo trabaja en la parte baja de cada ejercicio.',w:'5 min de bici, 2 × 10 de sentadilla sin peso y 2 × 10 de zancada atrás.',ex:[['sent',4,'6–10',150],['pren',3,'10–12',120],['zanc',3,'12 por pierna',90],['ext',3,'12–15',60],['kick',3,'12–15 por pierna',60],['gem',3,'15',60]]},
  {id:'jueves',d:'Jue',k:'up',t:'Espalda + hombro B',s:'Más repeticiones y ejercicios a una mano o de aislamiento.',w:'5 min de remo o elíptica, 2 × 15 de face pull ligero y rotaciones de hombro con goma.',ex:[['jal',3,'10–12',90],['rman',3,'10–12 por lado',75],['pull',3,'12–15',60],['pmaq',3,'10–12',90],['lat',3,'15',60],['paj',3,'15',60]]},
  {id:'viernes',d:'Vie',k:'leg',t:'Glúteo (volumen)',s:'Menos peso y más repeticiones, con pausas arriba: mucha congestión sin cargar la espalda.',w:'5 min de cardio, 2 × 15 de puente de glúteo y 2 × 15 de abducción con poco peso.',ex:[['hipdb',4,'12–15',90],['step',3,'12 por pierna',75],['rdldb',3,'12',90],['hiper',3,'15',60],['abd',3,'20',60],['kick',2,'15 por pierna',60]]},
- {id:'sabado',d:'Sáb',k:'lt',t:'Hombro + core + cardio',s:'Sesión suave: nada de pierna pesada para llegar recuperado al lunes.',w:'5 min de elíptica y rotaciones de hombro con goma.',ex:[['press',3,'10–12',90],['lat',4,'15',60],['paj',3,'15',60],['face',3,'15',60],['plank',3,'40 s',60],['walk',1,'25–30 min',0]]},
+ {id:'sabado',d:'Sáb',k:'lt',t:'Pecho + bíceps + tríceps',s:'Sin pierna para llegar recuperado al lunes. Primero pecho, luego brazos alternando bíceps y tríceps.',w:'5 min de elíptica, rotaciones de hombro con goma y 2 × 15 de press de pecho en máquina con poco peso.',ex:[['incl',4,'8–12',120],['cpm',3,'10–12',90],['cruce',3,'12–15',60],['curlb',3,'10–12',60],['pdown',3,'12–15',60],['mart',3,'12',60],['trnuca',3,'12',60]]},
  {id:'domingo',d:'Dom',k:'off',t:'Descanso',s:'El músculo crece al descansar, no al entrenar.',ex:[]}
 ];
 const KEYS=[
@@ -279,6 +297,7 @@ function body(p,hl){
 function gear(x,p){
  let o='';const w=p[3],f=p[6];
  if(x.cable)o+=`<line class="cab" x1="${x.cable[0]}" y1="${x.cable[1]}" x2="${w[0]}" y2="${w[1]}"/><circle class="eqf" cx="${w[0]}" cy="${w[1]}" r="4"/>`;
+ if(x.cable2&&p[10])o+=`<line class="cab" x1="${x.cable2[0]}" y1="${x.cable2[1]}" x2="${p[10][0]}" y2="${p[10][1]}"/><circle class="eqf" cx="${p[10][0]}" cy="${p[10][1]}" r="4"/>`;
  if(x.cableFoot)o+=`<line class="cab" x1="${x.cableFoot[0]}" y1="${x.cableFoot[1]}" x2="${f[0]}" y2="${f[1]}"/>`;
  if(x.hold==='bar')o+=`<circle class="eq" cx="${w[0]}" cy="${w[1]}" r="17"/><circle class="eqf" cx="${w[0]}" cy="${w[1]}" r="4"/>`;
  if(x.hold==='db'){for(const q of [w,p[10]])if(q)o+=`<rect class="eqf" x="${q[0]-11}" y="${q[1]-5}" width="22" height="10" rx="3"/>`}
