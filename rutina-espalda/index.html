@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutina de espalda</title>
+<meta name="claude:search" content="Rutina visual de entrenamiento de espalda para gimnasio, con ocho ejercicios en orden, series, repeticiones y descansos. Se pueden marcar las series hechas y lanzar un temporizador de descanso. Incluye un dibujo de los músculos de la espalda, claves de técnica, alternativas si una máquina está ocupada y las horas con menos gente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f4f3ef,#17181b);--ink:light-dark(#1d1e21,#ecebe6);--mut:light-dark(#5d5f66,#a3a4aa);
+--iron:light-dark(#2b2d31,#0e0f11);--onIron:#f1f0eb;--card:light-dark(#fff,#212226);--line:light-dark(#dddbd4,#33353a);
+--red:#d9362b;--redSoft:light-dark(#f8dcd8,#4a1f1c);--chalk:light-dark(#e9e7e0,#2a2b30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+header{background:var(--iron);color:var(--onIron)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:32px;align-items:center;padding-block:40px 36px}
+h1{font-size:clamp(36px,6vw,52px);font-weight:800}
+.lead{color:#c9c8c2;max-width:34em;margin:14px 0 24px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:440px}
+.stats b{display:block;font:800 34px/1 Archivo,sans-serif;color:#fff}
+.stats span{font-size:13px;color:#b2b1ab}
+.where{margin-top:22px;font-size:14px;color:#b2b1ab}
+.where strong{color:#fff;font-weight:600}
+svg.back{width:100%;height:auto;max-height:470px;display:block}
+.back text{font:600 12.5px Inter,sans-serif;fill:#f1f0eb}
+.back .ln{stroke:#8b8a85;stroke-width:1}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding-block:8px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:14px;padding:10px 14px;border-radius:999px}
+nav a:hover,nav a:focus-visible{background:var(--chalk)}
+section{padding-block:44px}
+h2{font-size:clamp(28px,4vw,38px);font-weight:800;margin-bottom:8px}
+.sub{color:var(--mut);margin:0 0 24px;max-width:60ch}
+.warm{background:var(--chalk);border-radius:14px;padding:14px 18px;margin-bottom:22px;font-size:15px}
+.list{display:grid;gap:14px}
+.ex{background:var(--card);border:1px solid var(--line);border-radius:16px;display:grid;grid-template-columns:72px minmax(0,1fr) minmax(0,auto);gap:18px;padding:18px;align-items:start}
+.ex.done{border-color:var(--red)}
+.num{width:72px;height:72px;border-radius:14px;background:var(--iron);color:#fff;display:grid;place-items:center;font:800 32px Archivo,sans-serif}
+.ex.done .num{background:var(--red)}
+.ex h3{font-size:22px;font-weight:700}
+.mach{color:var(--mut);font-size:14px;margin:4px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:var(--redSoft);color:light-dark(#8d1f17,#ffb6ad)}
+.tip{margin:0;font-size:15px}
+.alt{margin:8px 0 0;font-size:14px;color:var(--mut)}
+.side{text-align:end;display:grid;gap:10px;justify-items:end}
+.dose{font:800 28px/1 Archivo,sans-serif;white-space:nowrap}
+.dose small{display:block;font:500 13px Inter,sans-serif;color:var(--mut);margin-top:4px}
+.sets{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.sets button{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.sets button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.rest{border:0;border-radius:999px;background:var(--iron);color:#fff;font:600 14px Inter,sans-serif;padding:0 16px;min-height:44px;cursor:pointer}
+:root:not([data-theme=light]) .rest{background:light-dark(var(--iron),#3a3c42)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.prog{display:flex;align-items:center;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+.bar{flex:1 1 220px;height:12px;background:var(--chalk);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--red);transition:width .3s}
+.reset{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;min-height:44px;padding:0 16px;font:600 14px Inter,sans-serif;cursor:pointer}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.key{border-top:4px solid var(--iron);padding-top:12px}
+.key:first-child,.key:nth-child(2){border-color:var(--red)}
+.key h3{font-size:19px;margin-bottom:6px}
+.key p{margin:0;font-size:15px;color:var(--mut)}
+.hours{display:grid;gap:8px}
+.hr{display:grid;grid-template-columns:8.5em minmax(0,1fr) 7em;gap:12px;align-items:center;font-size:14px}
+.hr .t{height:26px;border-radius:6px}
+.hr em{font-style:normal;color:var(--mut)}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin-top:22px}
+.d{border-radius:10px;background:var(--chalk);padding:12px 6px;text-align:center;font-size:13px}
+.d b{display:block;font:700 18px Archivo,sans-serif}
+.d.on{background:var(--red);color:#fff}
+footer{background:var(--iron);color:#b2b1ab;font-size:13px;padding-block:24px}
+#timer{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(140%);background:var(--iron);color:#fff;border-radius:18px;padding:12px 14px 12px 22px;display:flex;gap:16px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s;z-index:9}
+#timer.show{transform:translateX(-50%)}
+#tleft{font:800 36px/1 Archivo,sans-serif;font-variant-numeric:tabular-nums;min-width:3ch}
+#timer.end #tleft{color:#ff7a6f}
+#timer button{white-space:nowrap;border:0;border-radius:999px;min-height:44px;padding:0 14px;font:600 14px Inter,sans-serif;cursor:pointer;background:#45474d;color:#fff}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}svg.back{max-height:380px}}
+@media(max-width:600px){.ex{grid-template-columns:52px minmax(0,1fr)}.num{width:52px;height:52px;font-size:24px;border-radius:12px}.side{grid-column:1/-1;justify-items:start;text-align:start}.sets{justify-content:flex-start}.dose{display:flex;gap:10px;align-items:baseline}.dose small{margin:0}.hr{grid-template-columns:6.5em minmax(0,1fr)}.hr em{grid-column:2}}
+@media(max-width:440px){#tname{display:none}#timer{gap:10px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap hero">
+  <div>
+   <h1>Rutina de espalda: anchura, grosor y hombros sanos</h1>
+   <p class="lead">Ocho ejercicios en orden, de los pesados a los de aislamiento, hechos con lo que hay en una sala de musculación normal: barra de dominadas, poleas, barra libre, mancuernas y máquinas de discos.</p>
+   <div class="stats">
+    <div><b>8</b><span>ejercicios</span></div>
+    <div><b>26</b><span>series en total</span></div>
+    <div><b>~60</b><span>minutos</span></div>
+   </div>
+   <p class="where">Ve a <strong>6:00–7:00</strong>, <strong>15:00–17:30</strong> o <strong>después de las 21:30</strong> para tener libres las poleas y la barra.</p>
+  </div>
+  <svg class="back" viewBox="0 0 520 470" role="img" aria-label="Dibujo de la espalda vista por detrás con los músculos que trabaja la rutina">
+   <!-- silhouette -->
+   <ellipse cx="260" cy="52" rx="34" ry="40" fill="#4a4c52"/>
+   <path d="M236 86h48l6 22h-60z" fill="#4a4c52"/>
+   <path d="M150 118c30-14 70-14 110-14s80 0 110 14c22 10 34 30 38 56l10 92c2 18-8 26-20 26l-14-80-12 96c-6 46-20 92-24 132H182c-4-40-18-86-24-132l-12-96-14 80c-12 0-22-8-20-26l10-92c4-26 16-46 38-56z" fill="#4a4c52"/>
+   <!-- rear delts -->
+   <path d="M152 122c-22 8-34 26-38 50l30 6c4-22 12-40 22-52z" fill="#e0908a"/>
+   <path d="M368 122c22 8 34 26 38 50l-30 6c-4-22-12-40-22-52z" fill="#e0908a"/>
+   <!-- traps -->
+   <path d="M236 104l24-6 24 6 70 20-36 20-34 70h-48l-34-70-36-20z" fill="#9b2a22"/>
+   <!-- rhomboids -->
+   <path d="M210 150l40 10v60h-26zM310 150l-40 10v60h26z" fill="#ff6a5c"/>
+   <!-- lats -->
+   <path d="M170 160c18 8 34 36 46 66l20 44 6 70-30 12c-14-40-30-74-40-110z" fill="#d9362b"/>
+   <path d="M350 160c-18 8-34 36-46 66l-20 44-6 70 30 12c14-40 30-74 40-110z" fill="#d9362b"/>
+   <!-- erectors -->
+   <path d="M242 222h14v170h-22zM264 222h14l8 170h-22z" fill="#f2b6ae"/>
+   <!-- labels -->
+   <g>
+    <line class="ln" x1="300" y1="120" x2="420" y2="70"/><text x="424" y="74">Trapecio</text>
+    <line class="ln" x1="390" y1="150" x2="440" y2="130"/><text x="444" y="134">Deltoides</text><text x="444" y="149">posterior</text>
+    <line class="ln" x1="300" y1="190" x2="430" y2="210"/><text x="434" y="214">Romboides</text>
+    <line class="ln" x1="330" y1="270" x2="434" y2="290"/><text x="438" y="294">Dorsal</text><text x="438" y="309">ancho</text>
+    <line class="ln" x1="242" y1="340" x2="110" y2="380"/><text x="20" y="378">Lumbares</text><text x="20" y="393">(erectores)</text>
+   </g>
+  </svg>
+ </div>
+</header>
+
+<nav aria-label="Secciones"><div class="wrap scroll">
+ <a href="#rutina">Rutina</a><a href="#claves">Claves</a><a href="#horas">Horas tranquilas</a><a href="#semana">Semana</a>
+</div></nav>
+
+<main>
+<section id="rutina"><div class="wrap">
+ <h2>La rutina, en orden</h2>
+ <p class="sub">Toca cada círculo al terminar una serie. El botón de descanso lanza un temporizador con el tiempo de ese ejercicio. Tu progreso se guarda en este navegador.</p>
+ <div class="warm"><strong>Calentamiento (5–8 min):</strong> 5 min de remo o elíptica, 2 × 15 face pull con poco peso y 10 rotaciones de hombro con goma o palo.</div>
+ <div class="prog"><div class="bar" aria-hidden="true"><i id="pbar"></i></div><span id="ptxt">0 de 26 series</span><button class="reset" id="reset" type="button">Empezar de cero</button></div>
+ <div class="list" id="list"></div>
+</div></section>
+
+<section id="claves" style="background:var(--card);border-block:1px solid var(--line)"><div class="wrap">
+ <h2>Seis claves para que funcione</h2>
+ <p class="sub">Las dos primeras marcan la diferencia entre trabajar la espalda o solo los bíceps.</p>
+ <div class="keys" id="keys"></div>
+</div></section>
+
+<section id="horas"><div class="wrap">
+ <h2>Cuándo ir con menos gente</h2>
+ <p class="sub">Estimación por los patrones habituales de un gimnasio céntrico entre semana (abre de 6:00 a 23:00). Compruébalo en el gráfico de horas punta de Google Maps del centro.</p>
+ <div class="hours" id="hours"></div>
+</div></section>
+
+<section id="semana" style="padding-top:0"><div class="wrap">
+ <h2>Espalda dos veces por semana</h2>
+ <p class="sub">El segundo día invierte el orden: empieza por el remo y cambia el agarre del jalón.</p>
+ <div class="week" id="week"></div>
+</div></section>
+</main>
+
+<footer><div class="wrap">Si tienes molestias lumbares o de hombro, empieza con poco peso y prioriza las máquinas guiadas sobre la barra libre.</div></footer>
+
+<div id="timer" role="status" aria-live="polite"><span id="tname" style="font-size:13px;color:#b2b1ab">Descanso</span><span id="tleft">0:00</span><button id="tadd" type="button">+15 s</button><button id="tstop" type="button">Cerrar</button></div>
+
+<script>
+{
+const EX=[
+ {n:'Dominadas',m:'Barra de dominadas o máquina asistida',s:4,r:'6–10',rest:120,mu:['Dorsal','Anchura'],t:'Agarre algo más ancho que los hombros. Baja hasta estirar del todo y sube llevando el pecho a la barra.',a:'Si no hay barra libre: jalón con agarre ancho, 4 × 8–10.'},
+ {n:'Remo con barra',m:'Barra libre o máquina de remo en T',s:4,r:'8–10',rest:120,mu:['Espalda media','Grosor'],t:'Torso a unos 45°, espalda neutra. Lleva la barra al ombligo y aprieta los omóplatos arriba.',a:'Alternativa: remo en multipower o máquina con apoyo en el pecho (protege la lumbar).'},
+ {n:'Jalón al pecho, agarre neutro',m:'Polea alta (jalón)',s:3,r:'10–12',rest:90,mu:['Dorsal bajo'],t:'Baja los hombros antes de tirar. Codos hacia las caderas, inclinación ligera hacia atrás.',a:'Con agarre estrecho o triángulo si no hay barra neutra.'},
+ {n:'Remo a una mano',m:'Mancuerna y banco plano',s:3,r:'10–12 por lado',rest:75,mu:['Dorsal','Equilibrio'],t:'Rodilla y mano en el banco. Lleva la mancuerna hacia la cadera, no hacia el hombro.',a:'Corrige descompensaciones entre lados.'},
+ {n:'Remo sentado, agarre ancho',m:'Polea baja o máquina de remo',s:3,r:'12',rest:75,mu:['Romboides','Trapecio medio'],t:'Pecho alto, sin balancear el tronco. Pausa de 1 s con los codos atrás.',a:'Sin polea: remo con mancuernas apoyado en banco inclinado.'},
+ {n:'Pullover en polea',m:'Polea alta con cuerda o barra recta',s:3,r:'12–15',rest:60,mu:['Dorsal aislado'],t:'Brazos casi rectos. Baja en arco hasta los muslos sintiendo el dorsal, sin doblar codos.',a:'Peso moderado: aquí manda la sensación, no la carga.'},
+ {n:'Face pull',m:'Polea alta con cuerda',s:3,r:'15',rest:60,mu:['Deltoides posterior','Salud del hombro'],t:'Tira hacia la frente separando las manos y gira los pulgares hacia atrás al final.',a:'Con goma elástica si la polea está ocupada.'},
+ {n:'Hiperextensiones',m:'Banco de hiperextensiones o romano',s:3,r:'12–15',rest:60,mu:['Lumbares','Glúteo'],t:'Baja controlado y sube solo hasta alinear el cuerpo, sin hiperextender.',a:'Sin banco: peso muerto rumano con mancuernas, 3 × 10.'}
+];
+const KEYS=[
+ ['Tira con los codos','Imagina que tus manos son ganchos: los codos van hacia la cadera en jalones y hacia atrás en remos.'],
+ ['Escápulas primero','Antes de cada repetición, baja y junta los omóplatos. Así trabaja la espalda y no el bíceps.'],
+ ['Baja en 2–3 segundos','Controla la fase de bajada y estira del todo arriba en los jalones: ahí está gran parte del estímulo.'],
+ ['Sube el peso poco a poco','Cuando completes todas las series en el tope de repeticiones, añade 2,5–5 kg la sesión siguiente.'],
+ ['Cerca del fallo','Deja 1–2 repeticiones en reserva. Los dos últimos ejercicios puedes llevarlos al fallo.'],
+ ['Dos días por semana','Por ejemplo lunes y jueves, con al menos 48 horas entre sesiones de espalda.']
+];
+const HRS=[['6:00 – 7:00',1],['7:00 – 9:00',2],['10:00 – 13:00',1],['13:30 – 15:00',2],['15:00 – 17:30',1],['18:00 – 21:30',3],['21:30 – 23:00',1],['Sáb. 10–13',3],['Dom. tarde',1]];
+const LV=[null,['#3f9b5a','Tranquilo',30],['#e0a43a','Medio',62],['#d9362b','Hora punta',100]];
+const DAYS=[['Lun',1],['Mar',0],['Mié',0],['Jue',1],['Vie',0],['Sáb',0],['Dom',0]];
+const K='rutina-espalda-v1';
+let st={};try{st=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){}};
+const total=EX.reduce((a,e)=>a+e.s,0);
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const list=document.getElementById('list');
+list.innerHTML=EX.map((e,i)=>`<article class="ex" id="ex${i}">
+ <div class="num">${i+1}</div>
+ <div><h3>${e.n}</h3><p class="mach">${e.m}</p>
+  <div class="chips">${e.mu.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
+  <p class="tip">${e.t}</p><p class="alt">${e.a}</p></div>
+ <div class="side"><div class="dose">${e.s} × ${e.r}<small>descanso ${e.rest>=120?e.rest/60+' min':e.rest+' s'}</small></div>
+  <div class="sets">${Array.from({length:e.s},(_,j)=>`<button type="button" data-i="${i}" data-j="${j}" aria-label="Serie ${j+1} de ${e.n}">${j+1}</button>`).join('')}</div>
+  <button class="rest" type="button" data-rest="${i}">Descanso ${fmt(e.rest)}</button></div>
+</article>`).join('');
+function paint(){
+ let n=0;
+ EX.forEach((e,i)=>{let d=0;for(let j=0;j<e.s;j++){const on=!!st[i+'-'+j];if(on){d++;n++}list.querySelector(`[data-i="${i}"][data-j="${j}"]`).setAttribute('aria-pressed',on)}
+  document.getElementById('ex'+i).classList.toggle('done',d===e.s)});
+ document.getElementById('pbar').style.width=(n/total*100)+'%';
+ document.getElementById('ptxt').textContent=n+' de '+total+' series'+(n===total?' · ¡hecho!':'');
+}
+const tm=document.getElementById('timer'),tl=document.getElementById('tleft'),tn=document.getElementById('tname');
+let left=0,iv=null;
+function tick(){left--;tl.textContent=fmt(Math.max(left,0));if(left<=0){clearInterval(iv);iv=null;tm.classList.add('end');tn.textContent='¡A por la siguiente!'}}
+function startRest(i){const e=EX[i];left=e.rest;tn.textContent='Descanso · '+e.n;tl.textContent=fmt(left);tm.classList.remove('end');tm.classList.add('show');clearInterval(iv);iv=setInterval(tick,1000)}
+list.addEventListener('click',ev=>{
+ const b=ev.target.closest('button');if(!b)return;
+ if(b.dataset.rest!==undefined){startRest(+b.dataset.rest);return}
+ const k=b.dataset.i+'-'+b.dataset.j;const was=!!st[k];
+ if(was)delete st[k];else st[k]=1;save();paint();
+ if(!was){const e=EX[+b.dataset.i];let d=0;for(let j=0;j<e.s;j++)if(st[b.dataset.i+'-'+j])d++;if(d<e.s)startRest(+b.dataset.i)}
+});
+document.getElementById('tadd').onclick=()=>{left+=15;tl.textContent=fmt(left);if(!iv){tm.classList.remove('end');iv=setInterval(tick,1000)}};
+document.getElementById('tstop').onclick=()=>{clearInterval(iv);iv=null;tm.classList.remove('show')};
+document.getElementById('reset').onclick=()=>{st={};save();paint()};
+document.getElementById('keys').innerHTML=KEYS.map(k=>`<div class="key"><h3>${k[0]}</h3><p>${k[1]}</p></div>`).join('');
+document.getElementById('hours').innerHTML=HRS.map(h=>{const l=LV[h[1]];return `<div class="hr"><span>${h[0]}</span><div class="t" style="width:${l[2]}%;background:${l[0]}"></div><em>${l[1]}</em></div>`}).join('');
+document.getElementById('week').innerHTML=DAYS.map(d=>`<div class="d${d[1]?' on':''}"><b>${d[0]}</b>${d[1]?'Espalda':'—'}</div>`).join('');
+paint();
+}
+</script>
+</body>
+</html>
